@@ -1,0 +1,57 @@
+.additem-container {
+  width: 70%;
+  margin-left: max(5vw, 25px);
+  margin-top: 30px;
+  color: #2d4739;
+  font-size: 15px;
+}
+
+.additem-title {
+  margin-bottom: 10px;
+  color: #1d3329;
+  font-weight: 600;
+}
+
+.additem-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+}
+
+.form-group textarea {
+  height: 60px;  
+  resize: none;
+}
+
+.form-group img {
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 6px;
+}
+
+.additem-btn {
+  width: 120px;
+  padding: 8px;
+  font-size: 14px;
+  background-color: #1d8f52;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  margin-top: 5px;
+}

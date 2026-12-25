@@ -1,0 +1,24 @@
+# Frontend dependencies/builds
+frontend/node_modules/
+frontend/dist/
+manager/node_modules/
+manager/dist/
+
+# Java/Maven
+backend/backend/target/
+*.class
+
+# IDE/OS
+.idea/
+**/.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Runtime uploads and local env
+backend/backend/uploads/
+.env
+*.log
+
+# Local backend config
+backend/backend/src/main/resources/application-local.properties

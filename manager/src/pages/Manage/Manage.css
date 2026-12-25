@@ -1,0 +1,83 @@
+.manage-container {
+  width: 80%;
+  margin: 40px auto;
+}
+
+.manage-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1e5631;
+  margin-bottom: 20px;
+}
+
+.manage-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.manage-table th {
+  background: #1e5631;
+  color: white;
+  padding: 14px;
+  font-size: 15px;
+  text-align: left;
+}
+
+.manage-table td {
+  padding: 14px;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+  vertical-align: middle; 
+}
+
+.manage-table td:first-child {
+  text-align: center;
+  width: 80px;
+}
+
+.manage-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.action-wrapper {
+  display: flex;
+  flex-direction: row; 
+  align-items: center;
+  gap: 10px;           
+}
+
+.update-btn, .delete-btn {
+  padding: 6px 12px;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  height: 32px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.update-btn {
+  background: #0a7c4f;
+}
+
+.delete-btn {
+  background: #d9534f;
+}
+
+.update-btn:hover {
+  background: #066a41;
+}
+
+.delete-btn:hover {
+  background: #c9302c;
+}

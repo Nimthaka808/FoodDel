@@ -1,0 +1,62 @@
+.manager-navbar {
+  width: 100%;
+  padding: 12px 25px;
+  background: #fff;
+  box-shadow: 0px 2px 10px rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+
+.manager-logo {
+  font-size: 22px;
+  color: #28a745;
+  font-weight: 700;
+}
+
+
+.manager-center {
+  flex: 1;
+  text-align: center;
+}
+
+.manager-page-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+
+.manager-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.manager-profile {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #28a745;
+}
+
+.manager-logout-btn {
+  padding: 8px 16px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.manager-logout-btn:hover {
+  background: #1e7e34;
+}
