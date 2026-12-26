@@ -1,0 +1,95 @@
+package com.FoodDel.backend.config;
+
+import com.FoodDel.backend.entity.MenuItem;
+import com.FoodDel.backend.repository.MenuItemRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.ApplicationArguments;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.stereotype.Component;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.Arrays;
+
+@Component
+public class MenuSeeder implements ApplicationRunner {
+    private static final Logger log = LoggerFactory.getLogger(MenuSeeder.class);
+
+    private final MenuItemRepository repository;
+
+    @Value("${menu.image.upload-dir}")
+    private String uploadDir;
+
+    @Value("${app.menu.seed:true}")
+    private boolean seedEnabled;
+
+    public MenuSeeder(MenuItemRepository repository) {
+        this.repository = repository;
+    }
+
+    @Override
+    public void run(ApplicationArguments args) {
+        if (!seedEnabled) return;
+        try {
+            copySeedImages();
+            seedMenuItems();
+        } catch (Exception e) {
+            log.warn("Menu seeding skipped: {}", e.getMessage());
+        }
+    }
+
+    private void copySeedImages() throws IOException {
+        Path directory = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Files.createDirectories(directory);
+        Resource[] images = new PathMatchingResourcePatternResolver().getResources("classpath:seed/images/*");
+        for (Resource image : images) {
+            String filename = image.getFilename();
+            if (filename == null || filename.startsWith(".")) continue;
+            Path target = directory.resolve("seed-" + filename);
+            try (InputStream in = image.getInputStream()) {
+                Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+            }
+        }
+    }
+
+    private void seedMenuItems() throws IOException {
+        ClassPathResource menuFile = new ClassPathResource("seed/menu.csv");
+        if (!menuFile.exists()) return;
+        try (InputStream in = menuFile.getInputStream();
+             BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            String line;
+            boolean header = true;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank() || header) { header = false; continue; }
+                String[] parts = Arrays.stream(line.split("\\|", -1))
+                        .map(String::trim)
+                        .toArray(String[]::new);
+                if (parts.length < 5 || parts[0].isEmpty()) continue;
+                String name = parts[0];
+                if (repository.findByNameIgnoreCase(name).isPresent()) continue;
+                MenuItem item = new MenuItem();
+                item.setName(name);
+                item.setDescription(parts[1]);
+                item.setPrice(parts[2].isEmpty() ? 0.0 : Double.valueOf(parts[2]));
+                item.setCategory(parts[3]);
+                if (!parts[4].isEmpty()) {
+                    item.setImageUrl("/uploads/seed-" + Paths.get(parts[4]).getFileName().toString());
+                }
+                repository.save(item);
+                log.info("Seeded menu item: {}", name);
+            }
+        }
+    }
+}
