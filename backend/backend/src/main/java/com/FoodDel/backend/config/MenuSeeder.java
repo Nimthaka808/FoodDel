@@ -8,8 +8,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.core.io.ClassPathResource;
-import org.springframework.core.io.Resource;
-import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
 
 import java.io.BufferedReader;
@@ -22,6 +20,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 @Component
 public class MenuSeeder implements ApplicationRunner {
@@ -53,15 +53,36 @@ public class MenuSeeder implements ApplicationRunner {
     private void copySeedImages() throws IOException {
         Path directory = Paths.get(uploadDir).toAbsolutePath().normalize();
         Files.createDirectories(directory);
-        Resource[] images = new PathMatchingResourcePatternResolver().getResources("classpath:seed/images/*");
-        for (Resource image : images) {
-            String filename = image.getFilename();
-            if (filename == null || filename.startsWith(".")) continue;
+        for (String filename : seedImageNames()) {
+            ClassPathResource image = new ClassPathResource("seed/images/" + filename);
+            if (!image.exists()) continue;
             Path target = directory.resolve("seed-" + filename);
             try (InputStream in = image.getInputStream()) {
                 Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
             }
+            log.info("Copied seed image: {}", filename);
         }
+    }
+
+    private Set<String> seedImageNames() throws IOException {
+        Set<String> names = new HashSet<>();
+        ClassPathResource menuFile = new ClassPathResource("seed/menu.csv");
+        if (!menuFile.exists()) return names;
+        try (InputStream in = menuFile.getInputStream();
+             BufferedReader reader = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8))) {
+            String line;
+            boolean header = true;
+            while ((line = reader.readLine()) != null) {
+                if (line.isBlank() || header) { header = false; continue; }
+                String[] parts = Arrays.stream(line.split("\\|", -1))
+                        .map(String::trim)
+                        .toArray(String[]::new);
+                if (parts.length >= 5 && !parts[4].isEmpty()) {
+                    names.add(Paths.get(parts[4]).getFileName().toString());
+                }
+            }
+        }
+        return names;
     }
 
     private void seedMenuItems() throws IOException {
