@@ -54,13 +54,20 @@ public class MenuSeeder implements ApplicationRunner {
         Path directory = Paths.get(uploadDir).toAbsolutePath().normalize();
         Files.createDirectories(directory);
         for (String filename : seedImageNames()) {
-            ClassPathResource image = new ClassPathResource("seed/images/" + filename);
-            if (!image.exists()) continue;
-            Path target = directory.resolve("seed-" + filename);
-            try (InputStream in = image.getInputStream()) {
-                Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+            try {
+                ClassPathResource image = new ClassPathResource("seed/images/" + filename);
+                if (!image.exists()) {
+                    log.warn("Seed image not found in classpath: {}", filename);
+                    continue;
+                }
+                Path target = directory.resolve("seed-" + filename);
+                try (InputStream in = image.getInputStream()) {
+                    Files.copy(in, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                log.info("Copied seed image: {}", filename);
+            } catch (Exception e) {
+                log.warn("Failed to copy seed image {}: {}", filename, e.getMessage());
             }
-            log.info("Copied seed image: {}", filename);
         }
     }
 
