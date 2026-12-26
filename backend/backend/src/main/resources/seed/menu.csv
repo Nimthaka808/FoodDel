@@ -1,16 +1,16 @@
-name|description|price|category|image,,,
-Classic Burger|Juicy grilled beef patty with lettuce, cheese, and house sauce in a soft bun.|9.99|Meals|classic-burger.jpg,
-Margherita Pizza|Wood-fired crust topped with tomato sauce, mozzarella, and fresh basil.|12.50|Meals|margherita-pizza.jpg,
-Creamy Pasta|Pasta tossed in a rich creamy sauce with parmesan and herbs.|10.75|Meals|creamy-pasta.jpg,,,
-Salmon Sushi|Fresh salmon nigiri and rolls served with soy sauce and wasabi.|13.25|Meals|salmon-sushi.jpg,,,
+name|description|price|category|image
+Classic Burger|Juicy grilled beef patty with lettuce, cheese, and house sauce in a soft bun.|9.99|Meals|classic-burger.jpg
+Margherita Pizza|Wood-fired crust topped with tomato sauce, mozzarella, and fresh basil.|12.50|Meals|margherita-pizza.jpg
+Creamy Pasta|Pasta tossed in a rich creamy sauce with parmesan and herbs.|10.75|Meals|creamy-pasta.jpg
+Salmon Sushi|Fresh salmon nigiri and rolls served with soy sauce and wasabi.|13.25|Meals|salmon-sushi.jpg
 Double Cheeseburger|Two grilled patties, double cheese, pickles, and smoky burger sauce.|13.99|Meals|double-cheeseburger.jpg
-Chocolate Brownie|Warm fudge brownie served with a scoop of vanilla ice cream.|6.50|Desserts|chocolate-brownie.jpg,,,
-Vanilla Cheesecake|Creamy baked cheesecake on a buttery biscuit base with berry topping.|6.99|Desserts|vanilla-cheesecake.jpg,,,
-Tiramisu|Layered coffee-soaked sponge with mascarpone cream and cocoa dusting.|7.25|Desserts|tiramisu.jpg,,,
-Strawberry Sundae|Vanilla ice cream layered with strawberry sauce and fresh berries.|5.75|Desserts|strawberry-sundae.jpg,,,
-Apple Pie|Classic spiced apple pie with a flaky golden crust, served warm.|5.99|Desserts|apple-pie.jpg,,
-Iced Coffee|Chilled brewed coffee over ice with a splash of milk and vanilla.|4.25|Drinks|iced-coffee.jpg,,,
-Fresh Lemonade|Hand-squeezed lemons with a touch of sweetness, served ice cold.|3.75|Drinks|lemonade.jpg,,
-Mango Smoothie|Thick and creamy blend of ripe mango, yogurt, and a hint of honey.|5.25|Drinks|mango-smoothie.jpg,
-Classic Cola|Ice-cold fizzy cola served with lemon.|2.99|Drinks|cola.jpg,,,
-Iced Green Tea|Lightly sweetened green tea over ice with a fresh mint finish.|3.50|Drinks|green-tea.jpg,,,
+Chocolate Brownie|Warm fudge brownie served with a scoop of vanilla ice cream.|6.50|Desserts|chocolate-brownie.jpg
+Vanilla Cheesecake|Creamy baked cheesecake on a buttery biscuit base with berry topping.|6.99|Desserts|vanilla-cheesecake.jpg
+Tiramisu|Layered coffee-soaked sponge with mascarpone cream and cocoa dusting.|7.25|Desserts|tiramisu.jpg
+Strawberry Sundae|Vanilla ice cream layered with strawberry sauce and fresh berries.|5.75|Desserts|strawberry-sundae.jpg
+Apple Pie|Classic spiced apple pie with a flaky golden crust, served warm.|5.99|Desserts|apple-pie.jpg
+Iced Coffee|Chilled brewed coffee over ice with a splash of milk and vanilla.|4.25|Drinks|iced-coffee.jpg
+Fresh Lemonade|Hand-squeezed lemons with a touch of sweetness, served ice cold.|3.75|Drinks|lemonade.jpg
+Mango Smoothie|Thick and creamy blend of ripe mango, yogurt, and a hint of honey.|5.25|Drinks|mango-smoothie.jpg
+Classic Cola|Ice-cold fizzy cola served with lemon.|2.99|Drinks|cola.jpg
+Iced Green Tea|Lightly sweetened green tea over ice with a fresh mint finish.|3.50|Drinks|green-tea.jpg

@@ -80,10 +80,9 @@ public class MenuSeeder implements ApplicationRunner {
             String line;
             boolean header = true;
             while ((line = reader.readLine()) != null) {
+                line = cleanLine(line);
                 if (line.isBlank() || header) { header = false; continue; }
-                String[] parts = Arrays.stream(line.split("\\|", -1))
-                        .map(String::trim)
-                        .toArray(String[]::new);
+                String[] parts = split(line);
                 if (parts.length >= 5 && !parts[4].isEmpty()) {
                     names.add(Paths.get(parts[4]).getFileName().toString());
                 }
@@ -100,10 +99,9 @@ public class MenuSeeder implements ApplicationRunner {
             String line;
             boolean header = true;
             while ((line = reader.readLine()) != null) {
+                line = cleanLine(line);
                 if (line.isBlank() || header) { header = false; continue; }
-                String[] parts = Arrays.stream(line.split("\\|", -1))
-                        .map(String::trim)
-                        .toArray(String[]::new);
+                String[] parts = split(line);
                 if (parts.length < 5 || parts[0].isEmpty()) continue;
                 String name = parts[0];
                 if (repository.findByNameIgnoreCase(name).isPresent()) continue;
@@ -119,5 +117,17 @@ public class MenuSeeder implements ApplicationRunner {
                 log.info("Seeded menu item: {}", name);
             }
         }
+    }
+
+    private String[] split(String line) {
+        return Arrays.stream(line.split("\\|", -1))
+                .map(s -> s.trim().replaceAll("[,\\s]+$", ""))
+                .toArray(String[]::new);
+    }
+
+    private String cleanLine(String line) {
+        if (line == null) return "";
+        // remove trailing commas/spaces from CSV-exported lines
+        return line.replaceAll("[,\\s]+$", "");
     }
 }
