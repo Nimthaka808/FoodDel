@@ -104,15 +104,28 @@ public class MenuSeeder implements ApplicationRunner {
                 String[] parts = split(line);
                 if (parts.length < 5 || parts[0].isEmpty()) continue;
                 String name = parts[0];
-                if (repository.findByNameIgnoreCase(name).isPresent()) continue;
+                String imageFile = parts[4].isEmpty() ? null : Paths.get(parts[4]).getFileName().toString();
+                String imageUrl = imageFile == null ? null : "/uploads/seed-" + imageFile;
+
+                java.util.Optional<MenuItem> existing = repository.findByNameIgnoreCase(name);
+                if (existing.isPresent()) {
+                    MenuItem item = existing.get();
+                    String current = item.getImageUrl();
+                    boolean seededImage = current == null || current.isBlank() || current.contains("/uploads/seed-");
+                    if (seededImage && imageUrl != null && !imageUrl.equals(current)) {
+                        item.setImageUrl(imageUrl);
+                        repository.save(item);
+                        log.info("Updated seed image for: {}", name);
+                    }
+                    continue;
+                }
+
                 MenuItem item = new MenuItem();
                 item.setName(name);
                 item.setDescription(parts[1]);
                 item.setPrice(parts[2].isEmpty() ? 0.0 : Double.valueOf(parts[2]));
                 item.setCategory(parts[3]);
-                if (!parts[4].isEmpty()) {
-                    item.setImageUrl("/uploads/seed-" + Paths.get(parts[4]).getFileName().toString());
-                }
+                if (imageUrl != null) item.setImageUrl(imageUrl);
                 repository.save(item);
                 log.info("Seeded menu item: {}", name);
             }
